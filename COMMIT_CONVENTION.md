@@ -117,23 +117,15 @@ test: 添加组件单元测试
 
 ## 工具支持
 
-### 安装依赖
+### Vite+ Git Hooks
+
+项目已使用 Vite+ 配置 Git hooks，`pre-commit` 会运行 `vp staged`。
+相关配置位于 `vite.config.ts` 的 `staged` 字段和 `.vite-hooks/` 目录。
+
+### 可选：添加提交信息校验
 
 ```bash
-pnpm add -D @commitlint/cli @commitlint/config-conventional husky
-```
-
-### 初始化 Husky
-
-```bash
-npx husky install
-```
-
-### 添加 Git Hooks
-
-```bash
-npx husky add .husky/commit-msg 'npx --no -- commitlint --edit $1'
-npx husky add .husky/pre-commit 'pnpm lint && pnpm test'
+vp add -D @commitlint/cli @commitlint/config-conventional
 ```
 
 ## 自动化工具
@@ -148,7 +140,7 @@ npx husky add .husky/pre-commit 'pnpm lint && pnpm test'
 
 ```bash
 # 使用 commitizen 进行交互式提交
-pnpm add -D commitizen cz-conventional-changelog
+vp add -D commitizen cz-conventional-changelog
 
 # 在 package.json 中添加
 {

@@ -3,17 +3,17 @@
 ![GitHub stars](https://img.shields.io/github/stars/canvascat/electron-vite-template?color=fa6470)
 ![GitHub issues](https://img.shields.io/github/issues/canvascat/electron-vite-template?color=d8b22d)
 ![GitHub license](https://img.shields.io/github/license/canvascat/electron-vite-template)
-[![Required Node.JS >= 18.0.0](https://img.shields.io/static/v1?label=node&message=%3E=18.0.0&logo=node.js&color=3f893e)](https://nodejs.org/about/releases)
+[![Required Node.JS >= 20.19.0](https://img.shields.io/static/v1?label=node&message=%3E=20.19.0&logo=node.js&color=3f893e)](https://nodejs.org/about/releases)
 
 [English](README.md) | 简体中文
 
 ## 概述
 
 📦 **开箱即用** - 现代化的 Electron + Vite + React + TypeScript 模板  
-🎯 **基于最新技术栈** - React 19, Vite 7, Electron 37, Tailwind CSS 4  
+🎯 **基于最新技术栈** - React 19, Vite+ / Vite 8, Electron 37, Tailwind CSS 4  
 🌱 **易于扩展** - 结构清晰，可塑性强的架构  
 💪 **类型安全开发** - 完整的 TypeScript 支持，严格模式  
-🔩 **现代化工具链** - Oxlint, Prettier, Vitest, Playwright  
+🔩 **统一工具链** - Vite+ 集成 Vite、Vitest、Oxlint、Oxfmt 和任务运行  
 🎨 **美观的 UI** - shadcn/ui 组件库配合 Tailwind CSS  
 🖥 **多窗口支持** - 轻松实现多窗口应用  
 🔄 **自动更新** - 内置 electron-updater 集成  
@@ -29,10 +29,10 @@ git clone https://github.com/canvascat/electron-vite-template.git
 cd electron-vite-template
 
 # install dependency
-pnpm install
+vp install
 
 # develop
-pnpm dev
+vp dev
 ```
 
 ## 调试
@@ -42,15 +42,15 @@ pnpm dev
 ## 🚀 特性
 
 - **React 19** - 最新的 React，支持并发特性
-- **Vite 7** - 超快的构建工具，使用 Rolldown
+- **Vite+ / Vite 8** - 统一工具链，使用 Rolldown 构建引擎
 - **Electron 37** - 最新的 Electron，安全改进
 - **TypeScript 5.9** - 完整的类型安全和智能提示
 - **Tailwind CSS 4** - 现代化的实用优先 CSS 框架
 - **shadcn/ui** - 美观且可访问的组件库
 - **tipc-electron** - 类型安全的 IPC 通信，类似 tRPC 的 API 设计
-- **Oxlint** - 快速的 JavaScript/TypeScript 代码检查
-- **Prettier** - 代码格式化，使用 OXC 插件
-- **Vitest** - 快速的单元测试框架
+- **Vite+** - 统一封装开发、构建、测试、代码检查、格式化和依赖管理
+- **Oxlint / Oxfmt** - Vite+ 内置的快速代码检查与格式化
+- **Vitest** - 通过 Vite+ 运行的测试框架
 - **Playwright** - 端到端测试
 - **自动更新** - 内置 electron-updater 集成
 
@@ -107,22 +107,22 @@ export default {
 
 ```sh
 # 开发环境
-pnpm dev
+vp dev
 
 # 生产构建
-pnpm build
+vp build
 
 # 预览生产构建
-pnpm preview
+vp preview
 
 # 运行测试
-pnpm test
+vp build --mode=test && vp test
 
 # 代码检查
-pnpm lint
+vp lint
 
 # 代码格式化
-pnpm format
+vp fmt . --write
 ```
 
 ## 🎨 UI 组件
@@ -139,7 +139,7 @@ pnpm format
 添加更多组件：
 
 ```sh
-pnpm dlx shadcn@latest add [component-name]
+vp dlx shadcn@latest add [component-name]
 ```
 
 ## 🔗 类型安全 IPC 通信
@@ -195,33 +195,33 @@ tipc.logger.info.emit("计数器已增加");
 
 ## 🧪 测试
 
-- **单元测试**: Vitest 快速单元测试
+- **测试运行**: Vite+ 内置 Vitest
 - **端到端测试**: Playwright 端到端测试
 - **组件测试**: React Testing Library 集成
 
 ## 📦 包管理
 
-本项目使用 **pnpm** 进行更快、更高效的包管理：
+本项目使用 **Vite+ (`vp`)** 统一管理依赖，并由 `packageManager` 字段委托给 pnpm：
 
 ```sh
 # 安装依赖
-pnpm install
+vp install
 
 # 添加新依赖
-pnpm add [package-name]
+vp add [package-name]
 
 # 添加开发依赖
-pnpm add -D [package-name]
+vp add -D [package-name]
 ```
 
 ## 🔧 配置文件
 
-- **vite.config.ts** - Vite 配置，包含 Electron 插件
+- **vite.config.ts** - Vite+ 配置，包含 Vite、Vitest、Oxlint、Oxfmt、staged hooks 和 Electron 插件
 - **electron-builder.json** - Electron Builder 配置
 - **tsconfig.json** - TypeScript 配置
 - **components.json** - shadcn/ui 配置
-- **prettier.config.js** - Prettier 配置
-- **.oxlintrc.json** - Oxlint 配置
+- **AGENTS.md** - Vite+ Agent 协作说明
+- **.vite-hooks/** - Vite+ Git hooks
 
 ## 🚨 安全考虑
 

@@ -1,12 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import tipc from "@/lib/tipc";
 import { useCallback, useEffect, useState } from "react";
 
@@ -132,11 +126,7 @@ export function TipcDemo() {
 						<Button onClick={handleMinimize} size="sm">
 							最小化
 						</Button>
-						<Button
-							onClick={() => tipc.window.close.emit()}
-							variant="destructive"
-							size="sm"
-						>
+						<Button onClick={() => tipc.window.close.emit()} variant="destructive" size="sm">
 							关闭窗口
 						</Button>
 					</div>
@@ -188,10 +178,7 @@ export function TipcDemo() {
 				<div className="space-y-2">
 					<h3 className="text-lg font-semibold">日志测试</h3>
 					<div className="flex gap-2">
-						<Button
-							onClick={() => tipc.logger.info.emit("这是一条信息日志")}
-							size="sm"
-						>
+						<Button onClick={() => tipc.logger.info.emit("这是一条信息日志")} size="sm">
 							信息日志
 						</Button>
 						<Button

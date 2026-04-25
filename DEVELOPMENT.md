@@ -9,7 +9,7 @@
 ### 核心框架
 
 - **React 19** - 最新的 React 框架，支持并发特性
-- **Vite 7** - 超快的构建工具，使用 Rolldown 引擎
+- **Vite+ / Vite 8** - 统一工具链，使用 Rolldown 引擎
 - **Electron 37** - 最新的 Electron 框架，安全改进
 - **TypeScript 5.9** - 完整的类型安全和智能提示
 
@@ -21,14 +21,14 @@
 
 ### 开发工具
 
-- **Oxlint** - 快速的 JavaScript/TypeScript 代码检查
-- **Prettier** - 代码格式化，使用 OXC 插件
-- **Vitest** - 快速的单元测试框架
+- **Vite+** - 统一管理开发、构建、测试、代码检查、格式化和依赖工作流
+- **Oxlint / Oxfmt** - Vite+ 内置的快速代码检查与格式化
+- **Vitest** - 通过 Vite+ 运行的测试框架
 - **Playwright** - 端到端测试
 
 ### 包管理
 
-- **pnpm** - 更快、更高效的包管理器
+- **Vite+ (`vp`)** - 统一依赖管理入口，底层委托给 pnpm
 
 ## 项目结构
 
@@ -65,12 +65,12 @@ electron-vite-template/
 ├── release/                  # 发布文件
 └── 配置文件
     ├── package.json          # 项目配置
-    ├── vite.config.ts        # Vite 配置
+    ├── vite.config.ts        # Vite+ 统一配置
     ├── electron-builder.json # Electron Builder 配置
     ├── tsconfig.json         # TypeScript 配置
     ├── components.json       # shadcn/ui 配置
-    ├── prettier.config.js    # Prettier 配置
-    └── .oxlintrc.json       # Oxlint 配置
+    ├── AGENTS.md             # Vite+ Agent 协作说明
+    └── .vite-hooks/          # Vite+ Git hooks
 ```
 
 ## 开发环境设置
@@ -78,15 +78,15 @@ electron-vite-template/
 ### 1. 安装依赖
 
 ```sh
-# 使用 pnpm 安装依赖
-pnpm install
+# 使用 Vite+ 安装依赖
+vp install
 ```
 
 ### 2. 开发模式
 
 ```sh
 # 启动开发服务器
-pnpm dev
+vp dev
 ```
 
 这将启动：
@@ -99,20 +99,20 @@ pnpm dev
 
 ```sh
 # 构建生产版本
-pnpm build
+vp build
 ```
 
 构建过程包括：
 
 - TypeScript 编译
-- Vite 构建
+- Vite+ / Vite 构建
 - Electron Builder 打包
 
 ### 4. 预览构建
 
 ```sh
 # 预览生产构建
-pnpm preview
+vp preview
 ```
 
 ## 开发规范
@@ -121,16 +121,19 @@ pnpm preview
 
 项目使用以下工具确保代码质量：
 
-- **Oxlint** - 快速代码检查
-- **Prettier** - 代码格式化
+- **Oxlint** - Vite+ 内置快速代码检查
+- **Oxfmt** - Vite+ 内置代码格式化
 - **TypeScript** - 类型检查
 
 ```sh
 # 代码检查
-pnpm lint
+vp lint
 
 # 代码格式化
-pnpm format
+vp fmt . --write
+
+# 格式、lint 和类型检查
+vp check
 ```
 
 ### 组件开发
@@ -142,7 +145,7 @@ pnpm format
 添加新组件：
 
 ```sh
-pnpm dlx shadcn@latest add [component-name]
+vp dlx shadcn@latest add [component-name]
 ```
 
 #### 自定义组件
@@ -221,14 +224,14 @@ window.electron.ipcRenderer.on("channel-name", callback);
 
 ### 单元测试
 
-使用 Vitest 进行单元测试：
+使用 Vite+ 内置 Vitest 进行测试：
 
 ```sh
 # 运行测试
-pnpm test
+vp build --mode=test && vp test
 
 # 运行测试并监听变化
-pnpm test --watch
+vp test watch
 ```
 
 ### 端到端测试
@@ -237,7 +240,7 @@ pnpm test --watch
 
 ```sh
 # 运行 E2E 测试
-pnpm test:e2e
+vp build --mode=test && vp test
 ```
 
 ## 自动更新
@@ -268,12 +271,12 @@ pnpm test:e2e
 
 ```sh
 # 构建所有平台
-pnpm build
+vp build
 
 # 构建特定平台
-pnpm build --win
-pnpm build --mac
-pnpm build --linux
+vp run build -- --win
+vp run build -- --mac
+vp run build -- --linux
 ```
 
 ### 发布文件
@@ -291,10 +294,10 @@ pnpm build --linux
 
 ```sh
 # 清除缓存
-pnpm store prune
+vp pm store prune
 
 # 重新安装
-pnpm install
+vp install
 ```
 
 ### 2. 构建失败
@@ -314,7 +317,7 @@ pnpm install
 lsof -i :7777
 
 # 使用不同端口
-pnpm dev --port 3000
+vp dev --port 3000
 ```
 
 ### 4. Electron 安全

@@ -6,7 +6,7 @@ import {
 	_electron as electron,
 } from "playwright";
 import type { BrowserWindow } from "electron";
-import { beforeAll, afterAll, describe, expect, test } from "vitest";
+import { beforeAll, afterAll, describe, expect, test } from "vite-plus/test";
 
 const root = path.join(__dirname, "..");
 let electronApp: ElectronApplication;
@@ -24,19 +24,20 @@ if (process.platform === "linux") {
 		});
 		page = await electronApp.firstWindow();
 
-		const mainWin: JSHandle<BrowserWindow> =
-			await electronApp.browserWindow(page);
+		const mainWin: JSHandle<BrowserWindow> = await electronApp.browserWindow(page);
 		await mainWin.evaluate(async (win) => {
-			win.webContents.executeJavaScript(
-				'console.log("Execute JavaScript with e2e testing.")',
-			);
+			win.webContents.executeJavaScript('console.log("Execute JavaScript with e2e testing.")');
 		});
 	});
 
 	afterAll(async () => {
-		await page.screenshot({ path: "test/screenshots/e2e.png" });
-		await page.close();
-		await electronApp.close();
+		if (page) {
+			await page.screenshot({ path: "test/screenshots/e2e.png" });
+			await page.close();
+		}
+		if (electronApp) {
+			await electronApp.close();
+		}
 	});
 
 	describe("[electron-vite-react] e2e tests", async () => {
@@ -55,7 +56,7 @@ if (process.platform === "linux") {
 			const countButton = await page.$("button");
 			await countButton?.click();
 			const countValue = await countButton?.textContent();
-			expect(countValue).eq("count is 1");
+			expect(countValue).eq("🎯点击次数: 1");
 		});
 	});
 }

@@ -9,7 +9,7 @@ This is a modern Electron + Vite + React + TypeScript desktop application develo
 ### Core Frameworks
 
 - **React 19** - Latest React framework with concurrent features
-- **Vite 7** - Ultra-fast build tool with Rolldown engine
+- **Vite+ / Vite 8** - Unified toolchain powered by Rolldown
 - **Electron 37** - Latest Electron framework with security improvements
 - **TypeScript 5.9** - Full type safety and IntelliSense
 
@@ -21,14 +21,14 @@ This is a modern Electron + Vite + React + TypeScript desktop application develo
 
 ### Development Tools
 
-- **Oxlint** - Fast JavaScript/TypeScript linter
-- **Prettier** - Code formatting with OXC plugin
-- **Vitest** - Fast unit testing framework
+- **Vite+** - Unified workflow for development, build, test, lint, format, and dependencies
+- **Oxlint / Oxfmt** - Fast linting and formatting built into Vite+
+- **Vitest** - Test runner provided through Vite+
 - **Playwright** - End-to-end testing
 
 ### Package Management
 
-- **pnpm** - Faster, more efficient package manager
+- **Vite+ (`vp`)** - Unified dependency workflow that delegates to pnpm
 
 ## Project Structure
 
@@ -65,12 +65,12 @@ electron-vite-template/
 ├── release/                  # Release files
 └── Configuration files
     ├── package.json          # Project configuration
-    ├── vite.config.ts        # Vite configuration
+    ├── vite.config.ts        # Vite+ unified configuration
     ├── electron-builder.json # Electron Builder configuration
     ├── tsconfig.json         # TypeScript configuration
     ├── components.json       # shadcn/ui configuration
-    ├── prettier.config.js    # Prettier configuration
-    └── .oxlintrc.json       # Oxlint configuration
+    ├── AGENTS.md             # Vite+ agent instructions
+    └── .vite-hooks/          # Vite+ Git hooks
 ```
 
 ## Development Environment Setup
@@ -78,15 +78,15 @@ electron-vite-template/
 ### 1. Install Dependencies
 
 ```sh
-# Install dependencies using pnpm
-pnpm install
+# Install dependencies using Vite+
+vp install
 ```
 
 ### 2. Development Mode
 
 ```sh
 # Start development server
-pnpm dev
+vp dev
 ```
 
 This will start:
@@ -99,20 +99,20 @@ This will start:
 
 ```sh
 # Build production version
-pnpm build
+vp build
 ```
 
 The build process includes:
 
 - TypeScript compilation
-- Vite build
+- Vite+ / Vite build
 - Electron Builder packaging
 
 ### 4. Preview Build
 
 ```sh
 # Preview production build
-pnpm preview
+vp preview
 ```
 
 ## Development Standards
@@ -121,16 +121,19 @@ pnpm preview
 
 The project uses the following tools to ensure code quality:
 
-- **Oxlint** - Fast code linting
-- **Prettier** - Code formatting
+- **Oxlint** - Fast linting built into Vite+
+- **Oxfmt** - Code formatting built into Vite+
 - **TypeScript** - Type checking
 
 ```sh
 # Code linting
-pnpm lint
+vp lint
 
 # Code formatting
-pnpm format
+vp fmt . --write
+
+# Format, lint, and type checks
+vp check
 ```
 
 ### Component Development
@@ -142,7 +145,7 @@ The project uses the shadcn/ui component library, with all components located in
 Add new components:
 
 ```sh
-pnpm dlx shadcn@latest add [component-name]
+vp dlx shadcn@latest add [component-name]
 ```
 
 #### Custom Components
@@ -182,9 +185,7 @@ export function MyComponent({ className, children }: MyComponentProps) {
 The project supports dark mode using the `dark:` prefix:
 
 ```tsx
-<div className="bg-white dark:bg-gray-900 text-black dark:text-white">
-	Content
-</div>
+<div className="bg-white dark:bg-gray-900 text-black dark:text-white">Content</div>
 ```
 
 ### TypeScript Standards
@@ -223,14 +224,14 @@ Preload scripts are located in the `electron/preload/` directory and are used to
 
 ### Unit Testing
 
-Use Vitest for unit testing:
+Use Vitest through Vite+:
 
 ```sh
 # Run tests
-pnpm test
+vp build --mode=test && vp test
 
 # Run tests with watch mode
-pnpm test --watch
+vp test watch
 ```
 
 ### End-to-End Testing
@@ -239,7 +240,7 @@ Use Playwright for end-to-end testing:
 
 ```sh
 # Run E2E tests
-pnpm test:e2e
+vp build --mode=test && vp test
 ```
 
 ## Auto Update
@@ -270,12 +271,12 @@ Update components are located in the `src/components/update/` directory, providi
 
 ```sh
 # Build for all platforms
-pnpm build
+vp build
 
 # Build for specific platform
-pnpm build --win
-pnpm build --mac
-pnpm build --linux
+vp run build -- --win
+vp run build -- --mac
+vp run build -- --linux
 ```
 
 ### Release Files
@@ -293,10 +294,10 @@ If you encounter dependency installation issues, try:
 
 ```sh
 # Clear cache
-pnpm store prune
+vp pm store prune
 
 # Reinstall
-pnpm install
+vp install
 ```
 
 ### 2. Build Failures
@@ -316,7 +317,7 @@ If the development server cannot start:
 lsof -i :7777
 
 # Use different port
-pnpm dev --port 3000
+vp dev --port 3000
 ```
 
 ### 4. Electron Security

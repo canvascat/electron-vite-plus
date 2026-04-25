@@ -3,17 +3,17 @@
 ![GitHub stars](https://img.shields.io/github/stars/canvascat/electron-vite-template?color=fa6470)
 ![GitHub issues](https://img.shields.io/github/issues/canvascat/electron-vite-template?color=d8b22d)
 ![GitHub license](https://img.shields.io/github/license/canvascat/electron-vite-template)
-[![Required Node.JS >= 18.0.0](https://img.shields.io/static/v1?label=node&message=%3E=18.0.0&logo=node.js&color=3f893e)](https://nodejs.org/about/releases)
+[![Required Node.JS >= 20.19.0](https://img.shields.io/static/v1?label=node&message=%3E=20.19.0&logo=node.js&color=3f893e)](https://nodejs.org/about/releases)
 
 English | [简体中文](README.zh-CN.md)
 
 ## 👀 Overview
 
 📦 **Ready out of the box** - Modern Electron + Vite + React + TypeScript template  
-🎯 **Based on the latest tech stack** - React 19, Vite 7, Electron 37, Tailwind CSS 4  
+🎯 **Based on the latest tech stack** - React 19, Vite+ / Vite 8, Electron 37, Tailwind CSS 4  
 🌱 **Easily extendable** - Well-structured and customizable architecture  
 💪 **Type-safe development** - Full TypeScript support with strict mode  
-🔩 **Modern tooling** - Oxlint, Prettier, Vitest, Playwright  
+🔩 **Unified tooling** - Vite+ integrates Vite, Vitest, Oxlint, Oxfmt, and task running  
 🎨 **Beautiful UI** - shadcn/ui components with Tailwind CSS  
 🖥 **Multi-window support** - Easy to implement multiple windows  
 🔄 **Auto-update** - Built-in electron-updater integration  
@@ -29,10 +29,10 @@ git clone https://github.com/canvascat/electron-vite-template.git
 cd electron-vite-template
 
 # install dependency
-pnpm install
+vp install
 
 # develop
-pnpm dev
+vp dev
 ```
 
 ## 🐞 Debug
@@ -42,15 +42,15 @@ pnpm dev
 ## 🚀 Features
 
 - **React 19** - Latest React with concurrent features
-- **Vite 7** - Ultra-fast build tool with Rolldown
+- **Vite+ / Vite 8** - Unified toolchain powered by Rolldown
 - **Electron 37** - Latest Electron with security improvements
 - **TypeScript 5.9** - Full type safety and IntelliSense
 - **Tailwind CSS 4** - Modern utility-first CSS framework
 - **shadcn/ui** - Beautiful and accessible component library
 - **tipc-electron** - Type-safe IPC communication with tRPC-like API
-- **Oxlint** - Fast JavaScript/TypeScript linter
-- **Prettier** - Code formatting with OXC plugin
-- **Vitest** - Fast unit testing framework
+- **Vite+** - Unified wrapper for dev, build, test, lint, format, and dependency workflows
+- **Oxlint / Oxfmt** - Fast linting and formatting built into Vite+
+- **Vitest** - Test runner provided through Vite+
 - **Playwright** - End-to-end testing
 - **Auto-update** - Built-in electron-updater integration
 
@@ -109,22 +109,22 @@ export default {
 
 ```sh
 # Development
-pnpm dev
+vp dev
 
 # Build for production
-pnpm build
+vp build
 
 # Preview production build
-pnpm preview
+vp preview
 
 # Run tests
-pnpm test
+vp build --mode=test && vp test
 
 # Lint code
-pnpm lint
+vp lint
 
 # Format code
-pnpm format
+vp fmt . --write
 ```
 
 ## 🎨 UI Components
@@ -141,7 +141,7 @@ This template includes [shadcn/ui](https://ui.shadcn.com/) components:
 To add more components:
 
 ```sh
-pnpm dlx shadcn@latest add [component-name]
+vp dlx shadcn@latest add [component-name]
 ```
 
 ## 🔗 Type-Safe IPC Communication
@@ -197,33 +197,33 @@ Built-in auto-update functionality using `electron-updater`. See [update documen
 
 ## 🧪 Testing
 
-- **Unit Tests**: Vitest for fast unit testing
+- **Tests**: Vitest through Vite+
 - **E2E Tests**: Playwright for end-to-end testing
 - **Component Tests**: React Testing Library integration
 
 ## 📦 Package Management
 
-This project uses **pnpm** for faster, more efficient package management:
+This project uses **Vite+ (`vp`)** for dependency workflows and delegates to pnpm through the `packageManager` field:
 
 ```sh
 # Install dependencies
-pnpm install
+vp install
 
 # Add new dependency
-pnpm add [package-name]
+vp add [package-name]
 
 # Add development dependency
-pnpm add -D [package-name]
+vp add -D [package-name]
 ```
 
 ## 🔧 Configuration Files
 
-- **vite.config.ts** - Vite configuration with Electron plugin
+- **vite.config.ts** - Vite+ configuration for Vite, Vitest, Oxlint, Oxfmt, staged hooks, and Electron plugin
 - **electron-builder.json** - Electron Builder configuration
 - **tsconfig.json** - TypeScript configuration
 - **components.json** - shadcn/ui configuration
-- **prettier.config.js** - Prettier configuration
-- **.oxlintrc.json** - Oxlint configuration
+- **AGENTS.md** - Vite+ agent instructions
+- **.vite-hooks/** - Vite+ Git hooks
 
 ## 🚨 Security Considerations
 

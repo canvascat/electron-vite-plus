@@ -5,7 +5,7 @@
 使用`electron-updater`实现Electron应用的更新检测、下载和安装等功能。
 
 ```sh
-pnpm add electron-updater
+vp add electron-updater
 ```
 
 ### 主要逻辑

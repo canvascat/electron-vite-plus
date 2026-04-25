@@ -22,9 +22,7 @@ const electron: ExposeElectronAPI = {
 contextBridge.exposeInMainWorld("electron", electron);
 
 // --------- Preload scripts loading ---------
-function domReady(
-	condition: DocumentReadyState[] = ["complete", "interactive"],
-) {
+function domReady(condition: DocumentReadyState[] = ["complete", "interactive"]) {
 	return new Promise((resolve) => {
 		if (condition.includes(document.readyState)) {
 			resolve(true);
@@ -112,7 +110,9 @@ const { appendLoading, removeLoading } = useLoading();
 domReady().then(appendLoading);
 
 window.onmessage = (ev) => {
-	ev.data.payload === "removeLoading" && removeLoading();
+	if (ev.data.payload === "removeLoading") {
+		removeLoading();
+	}
 };
 
 setTimeout(removeLoading, 4999);

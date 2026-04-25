@@ -5,7 +5,7 @@ English | [简体中文](README.zh-CN.md)
 > Use `electron-updater` to realize the update detection, download and installation of the Electron application.
 
 ```sh
-pnpm add electron-updater
+vp add electron-updater
 ```
 
 ### Main logic
